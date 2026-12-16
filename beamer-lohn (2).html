@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein erster Lohn – Beamer-Ablauf</title>
+<meta name="claude:search" content="Beamer-Ansicht für Lehrpersonen zur Lektion «Mein erster Lohn» im ABU. Zeigt den Ablauf der Aufträge mit Sozialform, Arbeitsauftrag und grossem Countdown-Timer und bildet zufällige Arbeitspaare aus einer Namensliste. Grosse Schrift, grauer Auftragsbalken, Vollbild für den Unterricht.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141518);--ink:light-dark(#1d1d1f,#efeff1);--mute:light-dark(#66666b,#a3a3a9);--bar:light-dark(#e8e8e8,#2a2b2f);--soft:light-dark(#f3f3f4,#1f2024);--line:light-dark(#d6d6d9,#3a3b40);--acc:light-dark(#5b2a86,#c39bea);--accsoft:light-dark(#efe7f7,#2d2238);--warn:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Aptos,Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;padding:8px 16px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#141518);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);padding:12px 0;border-bottom:1px solid var(--line)}
+.top label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.top input{width:20px;height:20px}
+.steps{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+.steps button{flex:1 1 150px;text-align:start;font-size:15px;line-height:1.3}
+.steps button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps small{display:block;opacity:.7;font-size:13px}
+.steps .ph{display:none;font-size:12px;color:var(--acc)}
+.showph .steps .ph{display:block}
+.steps button[aria-current=true] .ph{color:inherit}
+</style>
+<div class="wrap">
+<div class="top"><span>Thema 2: Ich übernehme finanzielle Verantwortung · 2.1 Mein erster Lohn</span>
+<span style="display:flex;gap:16px;flex-wrap:wrap"><label><input type="checkbox" id="ph"> Didaktik einblenden (nur für mich)</label><button id="fs" style="min-height:36px;padding:4px 12px;font-size:14px">Vollbild</button></span></div>
+<nav class="steps" id="steps"></nav>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bar);padding:14px 20px}
+.bar h1{margin:0;font-size:clamp(28px,4vw,46px);line-height:1.05}
+.bar span{font-style:italic;color:var(--mute);font-size:clamp(16px,2vw,22px);white-space:nowrap}
+.phase{font-size:14px;font-weight:700;color:var(--acc);text-transform:uppercase;margin:10px 0 0;display:none}
+.showph .phase{display:block}
+.todo{font-size:clamp(20px,2.4vw,28px);line-height:1.4;padding-left:1.1em;margin:18px 0}
+.todo li{margin:8px 0}
+.extra{background:var(--accsoft);border-left:6px solid var(--acc);padding:14px 18px;font-size:clamp(17px,2vw,22px)}
+.timer{border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+.clock{font-size:clamp(72px,11vw,150px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.clock.low{color:var(--warn)}
+.clock.done{color:var(--warn);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+.prog{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;margin:16px 0}
+.prog i{display:block;height:100%;background:var(--acc)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:20px}
+.qr{margin-top:16px;font-size:15px;color:var(--mute)}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="stage">
+<div>
+<div class="bar"><h1 id="title"></h1><span id="soz"></span></div>
+<p class="phase" id="phase"></p>
+<ol class="todo" id="todo"></ol>
+<div class="extra" id="extra"></div>
+<div class="nav"><button id="prev">← Zurück</button><button class="pri" id="next">Weiter →</button></div>
+</div>
+<div class="timer">
+<div class="clock" id="clock">00:00</div>
+<div class="prog"><i id="bar"></i></div>
+<div class="ctrl"><button class="pri" id="go">Start</button><button id="plus">+1 Min</button><button id="minus">−1 Min</button><button id="reset">Zurücksetzen</button></div>
+<p class="qr">Digitales Dossier: Die Übungen sind direkt bei den Aufträgen eingebaut.</p>
+</div>
+</div>
+
+<style>
+.pairs{margin-top:36px;border-top:1px solid var(--line);padding-top:8px}
+.pairs h2{font-size:22px;margin:10px 0}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px}
+textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)}
+.out{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;align-content:start}
+.out div{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:clamp(18px,1.8vw,22px);font-weight:600}
+.out small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+@media(max-width:820px){.pg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="pairs">
+<h2>Paare für Auftrag 3 bilden</h2>
+<div class="pg">
+<div><textarea id="names" rows="9" aria-label="Namen, einer pro Zeile">Alessia
+Ben
+Chiara
+Dario
+Elif
+Fabio
+Gina
+Hamza
+Ivana</textarea>
+<p style="font-size:14px;color:var(--mute);margin:6px 0">Beispielnamen – ich ersetze sie durch meine Klasse (ein Name pro Zeile). Bei ungerader Zahl entsteht eine Dreiergruppe.</p>
+<button class="pri" id="mk">Paare bilden</button></div>
+<div class="out" id="out"></div>
+</div>
+</section>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=[
+ {t:'Einstieg',s:'Plenum',m:3,ph:'AVIVA: Ankommen · 4 Schritte: Einstieg',d:['Mein erster Lohn: Auf den ersten Blick sieht der Betrag hoch aus …','Was wird mir abgezogen? Und wie viel bleibt am Ende wirklich übrig?','Ich nehme meine eigene Lohnabrechnung hervor.'],x:'Wer keine eigene Lohnabrechnung dabei hat, arbeitet mit Lucas Beispiel-Lohnabrechnung im Dossier.'},
+ {t:'Zum Start: Was weiss ich schon?',s:'Einzelarbeit',m:5,ph:'AVIVA: Vorwissen aktivieren · 4 Schritte: Einstieg',d:['Ich schätze, wie viel Prozent meines Bruttolohns abgezogen werden.','Ich notiere, welche Abzüge ich schon kenne.','Ich überlege, wofür ich meinen ersten Lohn ausgeben würde.'],x:'Kurz austauschen: Wer schätzt am höchsten, wer am tiefsten?'},
+ {t:'Auftrag 1: Lohnabzüge',s:'Einzelarbeit',m:27,ph:'AVIVA: Informieren · Schritt 1: Informieren',d:['Ich lese den Lesetext und markiere das Wichtigste (online oder mit Leuchtstift).','Ich markiere Bruttolohn, Nettolohn und Abzüge mit 3 Farben.','Ich fülle die Tabelle zu den Abzügen aus (Lehrmittel S. 71–72).','★★ Ich rechne meine Abzüge nach.','Ich wähle die drei wichtigsten Abzüge und begründe.'],x:'Fertig? ★★★ Was koste ich meinen Lehrbetrieb? Oder ★★★ «Stimmt das?».'},
+ {t:'Auftrag 2: Meine Lohnabrechnung',s:'Einzelarbeit',m:15,ph:'AVIVA: Verarbeiten · Schritt 2: Planen & Entscheiden',d:['Ich kontrolliere meine Lohnabrechnung mit den vier Fragen.','Ich entscheide: plausibel – oder ich habe Fragen.','★★ Fehlerdetektiv: Ich finde die 2 Fehler bei Luca.'],x:'Fertig? ★★★ Muss ich in die Pensionskasse?'},
+ {t:'Auftrag 3: Fallbeispiele',s:'Partnerarbeit',m:25,ph:'AVIVA: Verarbeiten · Schritt 3: Ausführen',d:['Wir beraten Marc und Lisa.','Pro Situation schreiben wir eine kurze Nachricht oder nehmen eine Sprachnachricht auf.','Wir laden beide Nachrichten in OneNote hoch.'],x:'Fertig? ★★★ Situation 3: Nina.'},
+ {t:'Auftrag 4: Kontrolle und Reflexion',s:'Einzelarbeit',m:15,ph:'AVIVA: Auswerten · Schritt 4: Kontrollieren & Reflektieren',d:['Ich kreuze an, was ich schon kann.','Ich schreibe meine Reflexion (mind. 4–6 Sätze).','Ich vergleiche mit meiner Schätzung vom Start.'],x:'Am Schluss: «Zusammenfassung erstellen» und alles in OneNote kopieren.'}
+];
+let cur=0,total=0,left=0,tick=null;
+function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function drawClock(){const c=$('#clock');c.textContent=fmt(left);c.className='clock'+(left<=0&&total?' done':left<=60&&tick?' low':'');$('#bar').style.width=(total?(1-left/total)*100:0)+'%'}
+function stop(){clearInterval(tick);tick=null;$('#go').textContent='Start'}
+function setPhase(i){
+  cur=Math.max(0,Math.min(P.length-1,i));stop();const p=P[cur];total=left=p.m*60;
+  $('#steps').innerHTML=P.map((x,j)=>`<button data-j="${j}" aria-current="${j===cur}"><small>${x.m} Min · ${esc(x.s)}</small>${esc(x.t)}<span class="ph">${esc(x.ph)}</span></button>`).join('');
+  document.querySelectorAll('#steps button').forEach(b=>b.onclick=()=>setPhase(+b.dataset.j));
+  $('#title').textContent=p.t;$('#soz').textContent=p.s;$('#phase').textContent=p.ph;
+  $('#todo').innerHTML=p.d.map(x=>`<li>${esc(x)}</li>`).join('');$('#extra').textContent=p.x;
+  $('#prev').disabled=cur===0;$('#next').disabled=cur===P.length-1;drawClock();
+}
+$('#go').onclick=()=>{if(tick){stop();return}if(left<=0)left=total;const end=Date.now()+left*1000;tick=setInterval(()=>{left=(end-Date.now())/1000;if(left<=0){left=0;stop()}drawClock()},250);$('#go').textContent='Pause';drawClock()};
+$('#plus').onclick=()=>{const run=!!tick;if(run)stop();left+=60;total=Math.max(total,left);drawClock();if(run)$('#go').click()};
+$('#minus').onclick=()=>{const run=!!tick;if(run)stop();left=Math.max(0,left-60);drawClock();if(run&&left>0)$('#go').click()};
+$('#reset').onclick=()=>{stop();left=total;drawClock()};
+$('#prev').onclick=()=>setPhase(cur-1);$('#next').onclick=()=>setPhase(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight')setPhase(cur+1);if(e.key==='ArrowLeft')setPhase(cur-1);if(e.key===' '){e.preventDefault();$('#go').click()}});
+$('#ph').onchange=e=>document.body.classList.toggle('showph',e.target.checked);
+$('#fs').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){$('#fs').textContent='Vollbild nicht möglich'}};
+$('#mk').onclick=()=>{
+  const n=$('#names').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  for(let i=n.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[n[i],n[j]]=[n[j],n[i]]}
+  const g=[];for(let i=0;i<n.length;i+=2)g.push(n.slice(i,i+2));
+  if(g.length>1&&g[g.length-1].length===1)g[g.length-2].push(g.pop()[0]);
+  $('#out').innerHTML=g.map((x,i)=>`<div><small>Paar ${i+1}</small>${x.map(esc).join(' & ')}</div>`).join('')||'<p>Bitte Namen eingeben.</p>';
+};
+setPhase(0);
+}
+</script>
+</body>
+</html>
