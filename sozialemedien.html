@@ -91,7 +91,7 @@ textarea,input{font:inherit;font-size:16px;width:100%;border:1px solid var(--lin
 </style>
 <section id="t0" role="tabpanel">
 <div class="bar"><h2>Lesetext: Cybermobbing und Datenschutz</h2><span>Einzelarbeit</span></div>
-<div class="lock" id="lockMsg" hidden>🔒 Zuerst lese ich den Text und markiere das Wichtigste. Danach werden die Übungen frei.</div>
+<div class="lock" id="lockMsg" hidden>🔒 «Erkennen» wird frei, sobald ich den Lesetext gelesen und das Wichtigste markiert habe.</div>
 <p>Ich lese den Text genau. In jedem Abschnitt markiere ich das Wichtigste: Ich tippe auf ein Wort, dann wird es gelb. Nochmals tippen hebt die Markierung auf. Pro Abschnitt markiere ich <strong>höchstens 8 Wörter</strong>.</p>
 <div id="ltBox"></div>
 <div class="row"><span class="hint" id="ltCount"></span><button class="pri" id="ltDone">Fertig markiert</button></div>
@@ -168,7 +168,7 @@ function copyBtn(txt,el,label){const b=document.createElement('button');b.classN
 /* Tabs mit Sperre */
 const H={lesetext:'t0',erkennen:'t1',wastun:'t2',kommentar:'t3',privat:'t4',check:'t5'};
 let UNL=load('sm32-lesetext')==='ok';
-function show(t){if(!UNL&&t!=='t0'){t='t0';$('#lockMsg').hidden=false}$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));$$('[role=tabpanel]').forEach(p=>p.hidden=p.id!==t)}
+function show(t){if(!UNL&&t==='t1'){t='t0';$('#lockMsg').hidden=false}$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));$$('[role=tabpanel]').forEach(p=>p.hidden=p.id!==t)}
 $$('.tabs button').forEach(b=>b.onclick=()=>{show(b.dataset.t);const k=Object.keys(H).find(k=>H[k]===b.dataset.t);try{history.replaceState(null,'','#'+k)}catch(e){}});
 const fromHash=()=>show(H[location.hash.slice(1)]||'t0');
 addEventListener('hashchange',fromHash);
@@ -209,12 +209,12 @@ $('#ltDone').onclick=()=>{
   if(miss.length){fb.innerHTML=`<div class="fb no"><strong>Noch nicht ganz.</strong> In ${miss.length} Abschnitt${miss.length>1?'en':''} fehlt noch das Wichtigste. Ich lese nochmals und markiere:<ul>${miss.map(i=>`<li><strong>${esc(LT[i].h)}:</strong> ${esc(LT[i].n)}</li>`).join('')}</ul></div>`;$('#lt'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
   UNL=true;store('sm32-lesetext','ok');$('#lockMsg').hidden=true;$$('.tabs button').forEach(b=>b.classList.remove('locked'));
   const t='Meine Stichworte: Cybermobbing und Datenschutz\n'+LT.map((s,i)=>`${s.h}: ${phrases(i).join(' · ')}`).join('\n');
-  fb.innerHTML=`<div class="fb ok"><strong>Super!</strong> Ich habe in jedem Abschnitt das Wichtigste markiert. Die Übungen sind jetzt frei.</div><div class="sub">Meine Stichworte</div><div class="out"></div><div class="row" id="cpl"><button id="goEx">Weiter zu «Erkennen»</button></div>`;
+  fb.innerHTML=`<div class="fb ok"><strong>Super!</strong> Ich habe in jedem Abschnitt das Wichtigste markiert. «Erkennen» ist jetzt frei.</div><div class="sub">Meine Stichworte</div><div class="out"></div><div class="row" id="cpl"><button id="goEx">Weiter zu «Erkennen»</button></div>`;
   fb.querySelector('.out').textContent=t;copyBtn(t,$('#cpl'));
   $('#goEx').onclick=()=>{show('t1');try{history.replaceState(null,'','#erkennen')}catch(e){}scrollTo({top:0,behavior:'smooth'})};
 };
 drawLT();
-if(!UNL)$$('.tabs button').forEach(b=>{if(b.dataset.t!=='t0')b.classList.add('locked')});
+if(!UNL)$$('.tabs button').forEach(b=>{if(b.dataset.t==='t1')b.classList.add('locked')});
 
 /* ---------- 1 Erkennen ---------- */
 const JA='Ja, das ist Cybermobbing',NEIN='Nein, kein Cybermobbing';
