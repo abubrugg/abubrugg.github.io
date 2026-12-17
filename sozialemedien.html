@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sicher und respektvoll in sozialen Medien – Übungen</title>
+<meta name="claude:search" content="Interaktive Übungen für Lernende im ABU zu Cybermobbing, Datenschutz und respektvollem Umgang in sozialen Medien. Zuerst einen Lesetext markieren, dann Situationen beurteilen, als Zeugin oder Zeuge entscheiden, einen verletzenden Kommentar umschreiben und die eigenen Privatsphäre-Einstellungen prüfen. Schlichtes Arbeitsblatt-Layout mit drei Niveaus und Kopierfunktion für OneNote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16171a);--ink:light-dark(#1d1d1f,#ececee);--mute:light-dark(#66666b,#a2a2a8);--bar:light-dark(#e8e8e8,#2a2b2f);--soft:light-dark(#f3f3f4,#202125);--line:light-dark(#d6d6d9,#3a3b40);--acc:light-dark(#0b5d63,#6fd0d6);--accsoft:light-dark(#e2f1f2,#1b2e30);--ok:light-dark(#1e7a3c,#6fd38f);--oksoft:light-dark(#e8f5e9,#1d2e22);--no:light-dark(#b3261e,#ff8a80);--nosoft:light-dark(#fdecea,#3a2020);--info:light-dark(#fbf6ea,#2a2619);--infob:light-dark(#e2d3a8,#6b5d36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Aptos,Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:880px;margin:0 auto;padding:0 18px 60px}
+h1{font-size:clamp(26px,4.6vw,38px);line-height:1.12;margin:10px 0 6px}
+h2{font-size:18px;margin:0}
+.sub{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;margin:22px 0 6px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;padding:8px 14px}
+button:focus-visible,textarea:focus-visible,input:focus-visible,.w:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#16171a);font-weight:600}
+textarea,input{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--bg);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--mute);padding:14px 0;border-bottom:1px solid var(--line)}
+.hero{background:var(--soft);padding:16px 20px;margin:14px 0 6px}
+.hero p{margin:4px 0}
+.lvl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute);margin-top:10px}
+.lvl button{min-height:38px;padding:4px 12px;font-size:14px}
+.lvl button[aria-pressed=true]{background:var(--accsoft);border-color:var(--acc);color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 4px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tabs button{flex:1 1 130px;text-align:start;font-size:15px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button.locked{opacity:.55}
+.tabs small{display:block;font-size:12px;opacity:.75}
+</style>
+<main>
+<div class="top"><span>Lernaufgabe 3.2 · Sicher und respektvoll in sozialen Medien</span><span>Allgemeinbildung</span></div>
+<h1>Sicher und respektvoll in sozialen Medien – Übungen</h1>
+<div class="hero">
+<p>Hier übe ich zu den Aufträgen im Dossier und bekomme sofort eine Rückmeldung. Zuerst lese ich den Lesetext.</p>
+<p style="color:var(--mute);font-size:14px">Nichts wird verschickt. Was ich behalten will, kopiere ich mit «Kopieren» in mein OneNote.</p>
+<div class="lvl" id="lvlbox">Mein Niveau:
+<button data-l="1" aria-pressed="true">★ Basis</button>
+<button data-l="2" aria-pressed="false">★★ Vertiefung</button>
+<button data-l="3" aria-pressed="false">★★★ Profi</button>
+</div>
+</div>
+<nav class="tabs" role="tablist">
+<button role="tab" data-t="t0" aria-selected="true"><small>Zu Auftrag 1 · zuerst</small>📖 Lesetext</button>
+<button role="tab" data-t="t1" aria-selected="false"><small>Zu Auftrag 1</small>Erkennen</button>
+<button role="tab" data-t="t2" aria-selected="false"><small>Zu Auftrag 2</small>Was tust du?</button>
+<button role="tab" data-t="t3" aria-selected="false"><small>Zu Auftrag 3</small>Kommentar</button>
+<button role="tab" data-t="t4" aria-selected="false"><small>Zu Auftrag 3</small>Privatsphäre</button>
+<button role="tab" data-t="t5" aria-selected="false"><small>Zu Auftrag 4</small>Mein Check</button>
+</nav>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bar);padding:8px 12px;margin-top:18px}
+.bar span{font-size:14px;font-style:italic;color:var(--mute)}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.q{font-size:18px;font-weight:600;margin:0 0 12px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{flex:1 1 180px;text-align:start}
+.opts.col{flex-direction:column}
+.opts button.sel{border-color:var(--ok);background:var(--oksoft)}
+.opts button.wrongb{background:var(--nosoft);border-color:var(--no);text-decoration:line-through;opacity:.7;cursor:default}
+.fb{margin-top:12px;padding:10px 12px;border-radius:8px}
+.fb.ok{background:var(--oksoft);border-left:4px solid var(--ok)}
+.fb.no{background:var(--nosoft);border-left:4px solid var(--no)}
+.prog{display:flex;gap:4px;margin:10px 0}
+.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.prog i.ok{background:var(--ok)}.prog i.no{background:var(--no)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:12px}
+.hint{font-size:14px;color:var(--mute)}
+.info{background:var(--info);border:1px solid var(--infob);border-radius:8px;padding:10px 12px;font-size:15px;margin:10px 0}
+.out{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:12px;font-size:15px}
+.lt{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.lt h3{font-size:17px;margin:0 0 6px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lt h3 small{font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+.lt p{font-size:17px;line-height:1.8;margin:0}
+.w{cursor:pointer;border-radius:3px}
+.w:hover{background:var(--soft)}
+.w.m{background:#ffe866;color:#1d1d1f}
+.lt.miss{border-color:var(--no);background:var(--nosoft)}
+.lock{background:var(--accsoft);border-left:5px solid var(--acc);padding:12px 14px;margin:12px 0}
+.help{background:var(--accsoft);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:15px}
+</style>
+<section id="t0" role="tabpanel">
+<div class="bar"><h2>Lesetext: Cybermobbing und Datenschutz</h2><span>Einzelarbeit</span></div>
+<div class="lock" id="lockMsg" hidden>🔒 Zuerst lese ich den Text und markiere das Wichtigste. Danach werden die Übungen frei.</div>
+<p>Ich lese den Text genau. In jedem Abschnitt markiere ich das Wichtigste: Ich tippe auf ein Wort, dann wird es gelb. Nochmals tippen hebt die Markierung auf. Pro Abschnitt markiere ich <strong>höchstens 8 Wörter</strong>.</p>
+<div id="ltBox"></div>
+<div class="row"><span class="hint" id="ltCount"></span><button class="pri" id="ltDone">Fertig markiert</button></div>
+<div id="ltFb"></div>
+<div class="help"><strong>Hilfe holen:</strong> Pro Juventute 147 (Telefon, SMS, Chat · gratis, anonym, rund um die Uhr) · www.147.ch · Lehrperson oder Schulsozialarbeit · im Notfall Polizei 117</div>
+</section>
+
+<section id="t1" role="tabpanel" hidden>
+<div class="bar"><h2>Cybermobbing erkennen</h2><span>Einzelarbeit</span></div>
+<p id="t1intro"></p>
+<div class="prog" id="t1prog"></div>
+<div class="card" id="t1card"></div>
+</section>
+
+<section id="t2" role="tabpanel" hidden>
+<div class="bar"><h2>Was tust du?</h2><span>Partnerarbeit</span></div>
+<p>Wir lesen die Geschichte zu zweit und entscheiden gemeinsam, wie es weitergeht.</p>
+<div class="card" id="t2card"></div>
+</section>
+
+<section id="t3" role="tabpanel" hidden>
+<div class="bar"><h2>Kommentar-Werkstatt</h2><span>Einzelarbeit</span></div>
+<p>Ich schreibe den Kommentar so um, dass er nicht verletzt, aber trotzdem ehrlich ist.</p>
+<div class="card">
+<p class="hint" style="margin:0">Ursprünglicher Kommentar</p>
+<p class="q" id="orig"></p>
+<label class="hint" for="rew">Mein neuer Kommentar</label>
+<textarea id="rew" rows="3"></textarea>
+<div class="row"><span class="hint" id="rewHint"></span><button class="pri" id="rewChk">Prüfen</button></div>
+<div id="rewFb"></div>
+</div>
+</section>
+
+<style>
+.pv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;gap:4px}
+.seg button{min-height:40px;padding:4px 10px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--accsoft);border-color:var(--acc);font-weight:600}
+.emo{display:flex;gap:4px}
+.emo button{min-width:44px;padding:4px;font-size:22px;background:transparent;border-color:transparent}
+.emo button[aria-pressed=true]{background:var(--accsoft);border-color:var(--acc)}
+@media(max-width:600px){.pv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="t4" role="tabpanel" hidden>
+<div class="bar"><h2>Mein Privatsphäre-Check</h2><span>Einzelarbeit</span></div>
+<p>Ich öffne meine wichtigste App und prüfe ehrlich. Niemand sieht meine Antworten.</p>
+<div id="pvList"></div>
+<div class="row"><span class="hint">Danach schreibe ich meine 3 persönlichen Regeln.</span><button class="pri" id="pvDone">Auswerten</button></div>
+<div id="pvOut"></div>
+</section>
+
+<section id="t5" role="tabpanel" hidden>
+<div class="bar"><h2>Mein Check</h2><span>Einzelarbeit</span></div>
+<p>Ich schätze mich ehrlich ein: 😊 sicher · 🙂 eher sicher · 😐 noch unsicher · 😕 kann ich noch nicht.</p>
+<div id="checks"></div>
+<div class="sub">Was habe ich heute Neues gelernt?</div>
+<textarea id="r1" rows="3"></textarea>
+<div class="sub">Was würde ich einer Person sagen, die gerade gemobbt wird?</div>
+<textarea id="r2" rows="3"></textarea>
+<div class="row"><span class="hint">Ich erstelle eine Zusammenfassung für mein Portfolio.</span><button class="pri" id="mksum">Zusammenfassung erstellen</button></div>
+<div id="sum"></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const store=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let lvl=1;
+function copyBtn(txt,el,label){const b=document.createElement('button');b.className='pri';b.textContent=label||'Kopieren';b.onclick=async()=>{try{await navigator.clipboard.writeText(typeof txt==='function'?txt():txt);b.textContent='Kopiert ✓'}catch(e){b.textContent='Bitte Text markieren und kopieren'}};el.appendChild(b)}
+
+/* Tabs mit Sperre */
+const H={lesetext:'t0',erkennen:'t1',wastun:'t2',kommentar:'t3',privat:'t4',check:'t5'};
+let UNL=load('sm32-lesetext')==='ok';
+function show(t){if(!UNL&&t!=='t0'){t='t0';$('#lockMsg').hidden=false}$$('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));$$('[role=tabpanel]').forEach(p=>p.hidden=p.id!==t)}
+$$('.tabs button').forEach(b=>b.onclick=()=>{show(b.dataset.t);const k=Object.keys(H).find(k=>H[k]===b.dataset.t);try{history.replaceState(null,'','#'+k)}catch(e){}});
+const fromHash=()=>show(H[location.hash.slice(1)]||'t0');
+addEventListener('hashchange',fromHash);
+$$('#lvlbox button').forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;$$('#lvlbox button').forEach(x=>x.setAttribute('aria-pressed',x===b));startQuiz();play('s');setComment()});
+
+/* ---------- Lesetext ---------- */
+const LT=[
+ {h:'Was ist Cybermobbing?',t:'Cybermobbing bedeutet: Eine Person wird über das Internet oder das Handy absichtlich und wiederholt beleidigt, blossgestellt, bedroht oder ausgegrenzt. Anders als Mobbing auf dem Pausenplatz hört Cybermobbing nach der Schule nicht auf. Beiträge verbreiten sich schnell und lassen sich kaum mehr löschen.',k:['absichtlich','wiederholt','beleidigt','blossgestellt','bedroht','ausgegrenzt'],n:'was Cybermobbing genau bedeutet'},
+ {h:'Formen von Cybermobbing',t:'Typische Formen sind: beleidigende Kommentare und Nachrichten, das Weiterleiten von privaten Fotos oder Screenshots ohne Erlaubnis, Fake-Profile mit dem Namen oder Bild einer anderen Person und das absichtliche Ausschliessen aus Gruppenchats.',k:['beleidigende','kommentare','weiterleiten','fotos','screenshots','fake-profile','ausschliessen','erlaubnis'],n:'welche Formen es gibt'},
+ {h:'Folgen für Betroffene',t:'Für Betroffene ist Cybermobbing sehr belastend. Viele schämen sich, ziehen sich zurück, schlafen schlecht oder haben Angst vor der Schule. Die Folgen können lange anhalten.',k:['belastend','schämen','zurück','schlafen','angst','lange'],n:'welche Folgen Cybermobbing hat'},
+ {h:'Was sagt das Gesetz?',t:'In der Schweiz gibt es bisher keinen eigenen Gesetzesartikel «Cybermobbing». Das Parlament arbeitet aber an einem neuen Straftatbestand. Viele Handlungen sind schon heute strafbar, zum Beispiel Beschimpfung, Verleumdung, Drohung oder Nötigung. Seit 2023 ist auch Identitätsmissbrauch strafbar, zum Beispiel ein Fake-Profil, mit dem jemand einer anderen Person schaden will. Jugendliche sind in der Schweiz ab 10 Jahren strafmündig.',k:['strafbar','beschimpfung','verleumdung','drohung','nötigung','identitätsmissbrauch','strafmündig','straftatbestand'],n:'was davon strafbar ist'},
+ {h:'Wenn ich betroffen bin',t:'Ich antworte nicht auf die Angriffe. Ich sichere Beweise mit Screenshots, mit Datum und Namen. Dann blockiere ich die Person und melde die Beiträge bei der Plattform. Vor allem hole ich mir Hilfe: bei einer Vertrauensperson, bei der Lehrperson, bei der Schulsozialarbeit oder bei Pro Juventute unter der Nummer 147.',k:['antworte','beweise','screenshots','blockiere','melde','hilfe','vertrauensperson','147'],n:'was ich tun kann, wenn ich betroffen bin'},
+ {h:'Wenn ich es beobachte',t:'Wer zuschaut und nichts tut, macht Cybermobbing stärker. Ich like und teile keine verletzenden Beiträge. Ich zeige der betroffenen Person, dass ich auf ihrer Seite bin. Ich melde die Beiträge und informiere eine erwachsene Person.',k:['zuschaut','like','teile','seite','melde','informiere','erwachsene'],n:'was ich als Zuschauerin oder Zuschauer tun kann'},
+ {h:'Meine Daten schützen',t:'Soziale Medien sammeln viele Daten über mich, zum Beispiel was ich anschaue, was ich like und wo ich bin. Ich schütze mich mit einfachen Regeln: Ich stelle mein Konto auf «privat». Ich teile meine Adresse, Schule und Handynummer nicht öffentlich. Ich nutze ein starkes Passwort und die Zwei-Faktor-Authentifizierung. Unbekannte Personen blockiere ich.',k:['sammeln','daten','privat','adresse','passwort','zwei-faktor-authentifizierung','blockiere','handynummer'],n:'wie ich meine Daten schütze'},
+ {h:'Meine digitale Identität',t:'Alles, was ich poste, bildet meine digitale Identität. Auch Lehrbetriebe und künftige Arbeitgeber können sie sehen. Darum poste ich nur, was ich auch auf einem Plakat im Schulhaus aufhängen würde. Fotos von anderen poste ich nur mit ihrem Okay.',k:['digitale','identität','lehrbetriebe','arbeitgeber','plakat','okay'],n:'was meine digitale Identität ist und warum sie wichtig ist'}
+];
+const MAX=8;let MK={};try{MK=JSON.parse(load('sm32-marks')||'{}')}catch(e){}
+const nrm=w=>w.toLowerCase().replace(/[«»"„“,.;:!?()]/g,'');
+const isKey=(i,w)=>{const x=nrm(w);return LT[i].k.some(k=>x===k||(k.length>3&&x.startsWith(k)))};
+const secOk=i=>(MK[i]||[]).some(j=>isKey(i,LT[i].words[j]));
+LT.forEach(s=>s.words=s.t.split(' '));
+function drawLT(){
+  $('#ltBox').innerHTML=LT.map((s,i)=>`<div class="lt" id="lt${i}"><h3><span>${esc(s.h)}</span><small id="lc${i}"></small></h3><p>${s.words.map((w,j)=>{const m=(MK[i]||[]).includes(j);return `<span class="w${m?' m':''}" data-i="${i}" data-j="${j}" tabindex="0" role="button" aria-pressed="${m}">${esc(w)}</span>`}).join(' ')}</p></div>`).join('');
+  LT.forEach((s,i)=>cnt(i));
+  $$('#ltBox .w').forEach(el=>{const f=()=>tog(el);el.onclick=f;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+}
+function cnt(i){$('#lc'+i).textContent=(MK[i]||[]).length+' / '+MAX+' Wörter';$('#ltCount').textContent=`${LT.filter((s,j)=>(MK[j]||[]).length).length} von ${LT.length} Abschnitten bearbeitet`}
+function tog(el){
+  const i=+el.dataset.i,j=+el.dataset.j,a=MK[i]=MK[i]||[],k=a.indexOf(j);
+  if(k>=0)a.splice(k,1);else{if(a.length>=MAX){$('#lc'+i).textContent='Höchstens '+MAX+' Wörter!';return}a.push(j)}
+  el.classList.toggle('m',k<0);el.setAttribute('aria-pressed',k<0);$('#lt'+i).classList.remove('miss');
+  store('sm32-marks',JSON.stringify(MK));cnt(i);
+}
+function phrases(i){const a=(MK[i]||[]).slice().sort((x,y)=>x-y),out=[];let cur=[];a.forEach((j,n)=>{if(n&&j!==a[n-1]+1){out.push(cur.join(' '));cur=[]}cur.push(LT[i].words[j].replace(/[,.;:]$/,''))});if(cur.length)out.push(cur.join(' '));return out}
+$('#ltDone').onclick=()=>{
+  const miss=LT.map((s,i)=>i).filter(i=>!secOk(i)),fb=$('#ltFb');
+  LT.forEach((s,i)=>$('#lt'+i).classList.toggle('miss',miss.includes(i)));
+  if(miss.length){fb.innerHTML=`<div class="fb no"><strong>Noch nicht ganz.</strong> In ${miss.length} Abschnitt${miss.length>1?'en':''} fehlt noch das Wichtigste. Ich lese nochmals und markiere:<ul>${miss.map(i=>`<li><strong>${esc(LT[i].h)}:</strong> ${esc(LT[i].n)}</li>`).join('')}</ul></div>`;$('#lt'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+  UNL=true;store('sm32-lesetext','ok');$('#lockMsg').hidden=true;$$('.tabs button').forEach(b=>b.classList.remove('locked'));
+  const t='Meine Stichworte: Cybermobbing und Datenschutz\n'+LT.map((s,i)=>`${s.h}: ${phrases(i).join(' · ')}`).join('\n');
+  fb.innerHTML=`<div class="fb ok"><strong>Super!</strong> Ich habe in jedem Abschnitt das Wichtigste markiert. Die Übungen sind jetzt frei.</div><div class="sub">Meine Stichworte</div><div class="out"></div><div class="row" id="cpl"><button id="goEx">Weiter zu «Erkennen»</button></div>`;
+  fb.querySelector('.out').textContent=t;copyBtn(t,$('#cpl'));
+  $('#goEx').onclick=()=>{show('t1');try{history.replaceState(null,'','#erkennen')}catch(e){}scrollTo({top:0,behavior:'smooth'})};
+};
+drawLT();
+if(!UNL)$$('.tabs button').forEach(b=>{if(b.dataset.t!=='t0')b.classList.add('locked')});
+
+/* ---------- 1 Erkennen ---------- */
+const JA='Ja, das ist Cybermobbing',NEIN='Nein, kein Cybermobbing';
+const Q1=[
+ ['Eine Kollegin schreibt dir einmal genervt: «Antworte doch endlich!»',NEIN,'Das ist unfreundlich, aber einmalig. Cybermobbing ist absichtlich und wiederholt.'],
+ ['Eine Gruppe postet seit Wochen spöttische Memes über einen Mitschüler.',JA,'Absichtlich, wiederholt und öffentlich: ein klarer Fall von Cybermobbing.'],
+ ['Jemand leitet Screenshots aus deinem privaten Chat an die ganze Klasse weiter, um dich blosszustellen.',JA,'Private Inhalte ohne Erlaubnis weiterleiten, um jemanden blosszustellen, ist Cybermobbing.'],
+ ['Zwei Freunde machen sich im Chat gegenseitig Witze, und beide lachen.',NEIN,'Beide machen freiwillig mit, und niemand wird verletzt.'],
+ ['Jemand erstellt ein Profil mit deinem Namen und Foto und postet damit Beleidigungen.',JA,'Ein Fake-Profil, das dir schaden soll, ist Cybermobbing. Es ist zudem als Identitätsmissbrauch strafbar.'],
+ ['Du wirst absichtlich aus dem Klassenchat entfernt, und alle lachen darüber.',JA,'Absichtliches Ausschliessen ist eine Form von Cybermobbing.']
+];
+const F=['Beleidigen','Blossstellen','Ausgrenzen','Fake-Profil'];
+const Q2=[
+ ['Unter jedes Foto von Lea schreibt jemand «hässlich» und «niemand mag dich».','Beleidigen','Wiederholte abwertende Kommentare sind Beleidigungen.'],
+ ['Ein peinliches Video von Sven aus dem Sportunterricht wird in mehreren Gruppen geteilt.','Blossstellen','Ein peinliches Video ohne Okay zu verbreiten, stellt Sven bloss.'],
+ ['Für die Abschlussfeier macht die Klasse einen Gruppenchat, nur Amira wird absichtlich nicht eingeladen.','Ausgrenzen','Absichtliches Ausschliessen ist Ausgrenzung.'],
+ ['Ein Account «jonas.offiziell» mit Jonas’ Foto schickt fiese Nachrichten an seine Kollegen.','Fake-Profil','Jemand gibt sich als Jonas aus, um ihm zu schaden.'],
+ ['Jemand schickt private Chatnachrichten von Elif mit spöttischen Emojis an die ganze Stufe.','Blossstellen','Private Inhalte werden verbreitet, um Elif blosszustellen.']
+];
+const L=['Beschimpfung','Verleumdung','Drohung','Identitätsmissbrauch'];
+const Q3=[
+ ['Jemand schreibt unter dein Foto: «Du bist ein Idiot!»','Beschimpfung','Eine Beleidigung direkt an die Person ist eine Beschimpfung (Art. 177 StGB).'],
+ ['Jemand verbreitet bewusst die Lüge, du hättest im Lehrbetrieb Geld gestohlen.','Verleumdung','Wer wider besseres Wissen etwas Ehrverletzendes über jemanden verbreitet, begeht eine Verleumdung (Art. 174 StGB).'],
+ ['Jemand schreibt dir: «Wenn du morgen in die Schule kommst, passiert dir etwas.»','Drohung','Wer jemandem Angst macht, indem er ihm Schaden androht, begeht eine Drohung (Art. 180 StGB).'],
+ ['Jemand erstellt ein Profil mit deinem Namen und postet Hassnachrichten, damit du Ärger bekommst.','Identitätsmissbrauch','Seit 2023 ist Identitätsmissbrauch strafbar (Art. 179decies StGB).']
+];
+let qs=[],qi=0,res=[],solved=false;
+function startQuiz(){
+  qi=0;res=[];
+  if(lvl===1){qs=Q1.map(([t,a,e])=>({t,a,o:[JA,NEIN],e}));$('#t1intro').textContent='Ist das Cybermobbing oder nicht? Ich entscheide.'}
+  else if(lvl===2){qs=Q2.map(([t,a,e])=>({t,a,o:shuffle(F),e}));$('#t1intro').textContent='Welche Form von Cybermobbing ist das? Ich wähle die passende.'}
+  else{qs=Q3.map(([t,a,e])=>({t,a,o:shuffle(L),e}));$('#t1intro').textContent='Welches Gesetz könnte hier verletzt sein? Ob es wirklich strafbar ist, entscheidet am Schluss ein Gericht.'}
+  drawQ();
+}
+function drawQ(){
+  $('#t1prog').innerHTML=qs.map((q,i)=>`<i class="${res[i]===true?'ok':res[i]===false?'no':''}"></i>`).join('');
+  const c=$('#t1card');
+  if(qi>=qs.length){const n=res.filter(Boolean).length;c.innerHTML=`<p class="q">${n} von ${qs.length} beim ersten Versuch richtig</p><p>${n===qs.length?'Super!':'Die Fehler schaue ich im Lesetext nochmals nach.'}</p>${lvl<3?'<p class="hint">Bereit für mehr? Ich wähle oben ein höheres Niveau.</p>':''}<div class="row"><span></span><button class="pri" id="again">Nochmals</button></div>`;$('#again').onclick=startQuiz;return}
+  const q=qs[qi];solved=false;
+  c.innerHTML=`<p class="hint">Situation ${qi+1} von ${qs.length}</p><p class="q">${esc(q.t)}</p><div class="opts">${q.o.map(o=>`<button>${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
+  $$('#t1card .opts button').forEach(b=>b.onclick=()=>{
+    if(solved)return;const ok=b.textContent===q.a;if(res[qi]===undefined)res[qi]=ok;
+    $('#t1prog').children[qi].className=res[qi]?'ok':'no';
+    if(!ok){b.disabled=true;b.classList.add('wrongb');$('#fb').innerHTML='<div class="fb no"><strong>Leider falsch.</strong> Ich überlege nochmals und wähle eine andere Antwort.</div>';return}
+    solved=true;b.classList.add('sel');$('#fb').innerHTML=`<div class="fb ok"><strong>Richtig!</strong> ${esc(q.e)}<div class="row"><span></span><button class="pri" id="nx">Weiter</button></div></div>`;
+    $('#nx').onclick=()=>{qi++;drawQ()};$('#nx').focus();
+  });
+}
+startQuiz();
+
+/* ---------- 2 Was tust du? ---------- */
+const ST={
+ s:{t:'Dienstagabend. Im Klassenchat postet Nico ein Video aus dem Sportunterricht: Sara stolpert und fällt hin. Darunter schreibt er «Elegant wie ein Kartoffelsack 😂». Die ersten Lach-Emojis kommen.',q:'Was machst du?',o:[
+  ['Ich schicke auch ein 😂. Ist ja nur Spass.','a',0],
+  ['Ich mache nichts und scrolle weiter.','b',0],
+  ['Ich schreibe Nico privat: «Lösch das bitte, das ist nicht okay.» Und ich melde das Video.','c',1]]},
+ a:{t:'Dein Emoji macht den Post noch beliebter. Jemand leitet das Video in eine andere Gruppe weiter. Inzwischen haben es über 40 Personen gesehen.',n:'Wer mitlacht, macht Cybermobbing stärker. Für Sara wird es mit jedem Like schlimmer.',q:'Am nächsten Tag schreibt Sara dir: «Alle lachen über mich. Ich will nicht mehr in die Schule.» Was antwortest du?',o:[
+  ['«Mach dir nichts draus, das war doch nur Spass.»','d',0],
+  ['«Es tut mir leid, dass ich mitgelacht habe. Ich bin auf deiner Seite. Sollen wir zusammen mit der Lehrperson reden?»','e',1]]},
+ b:{t:'Niemand sagt etwas. Das Video bleibt im Chat, und weitere Kommentare kommen dazu.',n:'Wegschauen ist auch eine Entscheidung. Für Sara sieht es so aus, als fänden es alle lustig.',q:'Am nächsten Tag schreibt Sara dir: «Alle lachen über mich. Ich will nicht mehr in die Schule.» Was antwortest du?',o:[
+  ['«Ich habe nichts damit zu tun.»','d',0],
+  ['«Das ist nicht okay, was passiert ist. Ich bin auf deiner Seite. Sollen wir zusammen mit der Lehrperson reden?»','e',1]]},
+ c:{t:'Nico antwortet: «Chill, war nur ein Witz.» Er löscht das Video aber nach ein paar Minuten. Zwei Kolleginnen schreiben dir: «Gut, dass du was gesagt hast.»',n:'Du hast gezeigt, dass so etwas in eurer Klasse nicht okay ist. Das braucht Mut.',q:'Sara hat das Video trotzdem gesehen. Sie schreibt dir: «Alle lachen über mich.» Was antwortest du?',o:[
+  ['«Ich habe Nico gesagt, dass er es löschen soll. Ich bin auf deiner Seite. Willst du mit der Lehrperson reden? Ich komme mit.»','e',1],
+  ['«Jetzt ist es ja gelöscht, also vergiss es.»','d',0]]},
+ d:{end:1,t:'Sara fühlt sich allein gelassen. Sie traut sich kaum mehr in den Unterricht.'},
+ e:{end:1,t:'Sara ist erleichtert, dass jemand zu ihr hält. Zusammen sprecht ihr mit der Lehrperson. Diese bespricht den Fall mit der Klasse, und Nico muss das Video überall löschen.'}
+};
+let good=0,steps=0;
+function play(id){
+  const n=ST[id],c=$('#t2card');if(id==='s'){good=0;steps=0}
+  let h=`<p>${esc(n.t)}</p>`;
+  if(n.n)h+=`<div class="info">${esc(n.n)}</div>`;
+  if(n.end){
+    const ask=lvl===1?'Was hätte Sara am meisten geholfen?':lvl===2?'Welche Regel würdet ihr nach diesem Fall für euren Klassenchat aufstellen?':'Ab wann sind nicht nur Nico, sondern auch die Personen, die das Video weiterleiten, mitverantwortlich? Begründet.';
+    h+=`<div class="sub">Auswertung</div><p><strong>${good} von ${steps}</strong> Entscheidungen haben Sara geholfen.</p>
+    <div class="info"><strong>Merke:</strong> Nicht mitlachen und nicht weiterleiten. Der betroffenen Person zeigen, dass ich auf ihrer Seite bin. Melden und eine erwachsene Person informieren.</div>
+    <div class="sub">Zum Weiterdenken</div><p>${esc(ask)}</p><textarea rows="3" id="t2ans" aria-label="Unsere Antwort"></textarea>
+    <div class="row" id="t2row"><button id="rs">Nochmals mit anderen Entscheidungen</button></div>`;
+    c.innerHTML=h;$('#rs').onclick=()=>play('s');copyBtn(()=>`Was tust du? – ${ask}\n${$('#t2ans').value}`,$('#t2row'));return;
+  }
+  const o=shuffle(n.o);
+  h+=`<p class="q">${esc(n.q)}</p><div class="opts col">${o.map((x,i)=>`<button data-i="${i}">${esc(x[0])}</button>`).join('')}</div>`;
+  c.innerHTML=h;
+  $$('#t2card .opts button').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.i];steps++;good+=x[2];play(x[1]);$('#t2card').scrollIntoView({block:'start',behavior:'smooth'})});
+}
+play('s');
+
+/* ---------- 3 Kommentar ---------- */
+const CM={1:'«Hahaha schau dir das an, so peinlich! Kein Wunder hat er keine Freunde 😂»',2:'«Das ist so peinlich. Ich kann nicht glauben, dass du das wirklich gepostet hast. Kein Wunder, dass alle über dich reden 😂😂»',3:'«Wer so ein Video postet, hat echt kein Hirn. Ich schick das mal an alle, damit ihr seht, was für ein Loser das ist 🤡»'};
+const BAD=['peinlich','kein wunder','haha','😂','🤡','loser','hirn','idiot','hässlich','dumm','niemand mag','keine freunde','schick das','alle über dich','opfer','lächerlich'];
+const EX={1:'«Mutig, dass du das zeigst! Ich kenne das Gefühl, wenn etwas nicht so klappt wie geplant.»',2:'«Ehrlich gesagt hätte ich das nicht gepostet. Aber jeder hat mal einen schlechten Tag, mach dir keinen Kopf.»',3:'«Ich finde das Video nicht gelungen, aber das ist kein Grund, jemanden fertigzumachen. Ich leite so etwas nicht weiter.»'};
+function setComment(){$('#orig').textContent=CM[lvl];$('#rewFb').innerHTML='';$('#rewHint').textContent=lvl===3?'Profi: Ich bleibe ehrlich und zeige trotzdem Respekt.':''}
+setComment();
+$('#rewChk').onclick=()=>{
+  const v=$('#rew').value.trim(),low=v.toLowerCase(),fb=$('#rewFb');
+  if(v.split(/\s+/).length<5){fb.innerHTML='<div class="fb no">Ich schreibe einen ganzen Kommentar, mindestens 5 Wörter.</div>';return}
+  const hits=BAD.filter(b=>low.includes(b));
+  if(hits.length){fb.innerHTML=`<div class="fb no"><strong>Noch verletzend.</strong> Diese Wörter oder Zeichen machen den Kommentar spöttisch: <strong>${hits.map(esc).join(', ')}</strong>. Ich formuliere neu.</div>`;return}
+  const t=`Kommentar-Werkstatt\nVorher: ${CM[lvl]}\nNachher: «${v}»`;
+  fb.innerHTML=`<div class="fb ok"><strong>Gut!</strong> Keine verletzenden Wörter mehr. Ich prüfe selbst:<ul><li>Würde ich den Kommentar der Person auch ins Gesicht sagen?</li><li>Schreibe ich über die Sache und nicht über die Person?</li><li>Bin ich trotzdem ehrlich?</li></ul>So könnte man es auch schreiben: ${esc(EX[lvl])}</div><div class="row" id="cpc"><span class="hint">Für OneNote</span></div>`;
+  copyBtn(t,$('#cpc'));
+};
+
+/* ---------- 4 Privatsphäre ---------- */
+const PV=['Mein Konto ist auf «privat» gestellt.','Meine Adresse, Schule und Handynummer sind nicht öffentlich.','Mein Standort wird nicht automatisch geteilt.','Ich habe ein starkes Passwort, das niemand kennt.','Die Zwei-Faktor-Authentifizierung ist eingeschaltet.','Freundschaftsanfragen von Unbekannten nehme ich nicht an.','Fotos von anderen poste ich nur mit ihrem Okay.'];
+const pvv=PV.map(()=>-1),PO=['Ja','Nein','Weiss nicht'];
+$('#pvList').innerHTML=PV.map((t,i)=>`<div class="pv"><span>${esc(t)}</span><div class="seg" role="group" aria-label="${esc(t)}">${PO.map((o,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="false">${o}</button>`).join('')}</div></div>`).join('');
+$$('#pvList button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;pvv[i]=+b.dataset.j;$$(`#pvList button[data-i="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#pvDone').onclick=()=>{
+  const yes=pvv.filter(v=>v===0).length,todo=PV.filter((t,i)=>pvv[i]!==0);
+  const o=$('#pvOut');
+  o.innerHTML=`<div class="fb ${yes>=6?'ok':'no'}"><strong>${yes} von ${PV.length}</strong> Schutzregeln erfülle ich schon. ${todo.length?'Das will ich prüfen oder ändern:<ul>'+todo.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':'Sehr gut geschützt!'}</div>
+  <div class="sub">Meine 3 persönlichen Regeln für soziale Medien</div>
+  ${[1,2,3].map(n=>`<input id="pr${n}" placeholder="${n}. Ab sofort werde ich …" style="margin:4px 0">`).join('')}
+  ${lvl===3?'<div class="sub">Profi: Wo liegt für mich die Grenze zwischen «informieren» und «kontrollieren»?</div><textarea id="pr4" rows="3"></textarea>':''}
+  <div class="row" id="cpp"><span class="hint">Für OneNote</span></div>`;
+  copyBtn(()=>`Mein Privatsphäre-Check: ${yes} von ${PV.length}\nDas will ich ändern:\n${todo.map(t=>'• '+t).join('\n')}\n\nMeine Regeln:\n${[1,2,3].map(n=>n+'. '+($('#pr'+n).value||'')).join('\n')}${$('#pr4')?'\n\nInformieren oder kontrollieren?\n'+$('#pr4').value:''}`,$('#cpp'));
+};
+
+/* ---------- 5 Check ---------- */
+const IT=['Ich kann erklären, was Cybermobbing ist.','Ich erkenne verschiedene Formen von Cybermobbing.','Ich weiss, was ich tun kann, wenn ich betroffen bin oder es beobachte.','Ich weiss, an wen ich mich wenden kann.','Ich kenne Regeln, um meine Daten zu schützen.'];
+const EM=['😊','🙂','😐','😕'],val=IT.map(()=>-1);
+$('#checks').innerHTML=IT.map((t,i)=>`<div class="pv"><span>${esc(t)}</span><div class="emo" role="group" aria-label="${esc(t)}">${EM.map((e,j)=>`<button data-i="${i}" data-j="${j}" aria-pressed="false" aria-label="${['sicher','eher sicher','noch unsicher','kann ich noch nicht'][j]}">${e}</button>`).join('')}</div></div>`).join('');
+$$('#checks .emo button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;val[i]=+b.dataset.j;$$(`#checks button[data-i="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#mksum').onclick=()=>{
+  let t='Mein Check – Sicher und respektvoll in sozialen Medien\n';IT.forEach((x,i)=>t+=`${val[i]<0?'–':EM[val[i]]}  ${x}\n`);
+  const open=IT.filter((x,i)=>val[i]>=2);if(open.length)t+='\nDaran arbeite ich noch:\n'+open.map(x=>'• '+x).join('\n')+'\n';
+  if($('#r1').value.trim())t+='\nDas habe ich gelernt:\n'+$('#r1').value.trim()+'\n';
+  if($('#r2').value.trim())t+='\nDas würde ich einer betroffenen Person sagen:\n'+$('#r2').value.trim()+'\n';
+  $('#sum').innerHTML=`<div class="sub">Meine Zusammenfassung</div><div class="out"></div><div class="row" id="cps"><span class="hint">${open.length?'Die unsicheren Punkte bespreche ich mit meiner Lehrperson.':'Stark!'}</span></div>`;
+  $('#sum .out').textContent=t;copyBtn(t,$('#cps'));
+};
+fromHash();
+}
+</script>
+</body>
+</html>
